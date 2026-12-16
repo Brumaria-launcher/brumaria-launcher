@@ -1,0 +1,58 @@
+appId: 'fr.brumaria.launcher'
+productName: 'Brumaria Launcher'
+artifactName: 'Brumaria-Launcher-setup-${version}.${ext}'
+
+copyright: 'Copyright © 2026 Brumaria ; base HeliosLauncher © 2018-2026 Daniel Scalzi (MIT)'
+
+asar: true
+compression: 'maximum'
+
+files:
+  - '!{dist,.gitignore,.vscode,docs,dev,dev-app-update.yml,.nvmrc,eslint.config.mjs,LISEZ-MOI.md}'
+
+extraResources:
+  - 'libraries'
+
+# Windows Configuration
+win: 
+  target: 
+    - target: 'nsis'
+      arch: 'x64'
+
+# Windows Installer Configuration
+nsis:
+  oneClick: false
+  shortcutName: 'Brumaria Launcher'
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+
+# macOS Configuration
+mac:
+  target:
+    - target: 'dmg'
+      arch:
+        - 'x64'
+        - 'arm64'
+  artifactName: '${productName}-setup-${version}-${arch}.${ext}'
+  category: 'public.app-category.games'
+
+# Linux Configuration
+linux: 
+  target: 'AppImage'
+  maintainer: 'Brumaria'
+  vendor: 'Brumaria'
+  synopsis: 'Launcher de Quarantaine et Brumaria'
+  description: 'Launcher non officiel de Quarantaine et Brumaria. Ni approuvé par Mojang ni associé à Mojang.'
+  category: 'Game'
+
+
+directories:
+  buildResources: 'build'
+  output: 'dist'
+
+# Mises à jour automatiques (electron-updater) : releases GitHub du dépôt de Brumaria (github.com/Brumaria-launcher/brumaria-launcher).
+publish:
+  provider: 'github'
+  owner: 'Brumaria-launcher'
+  repo: 'brumaria-launcher'

@@ -1,0 +1,50 @@
+{
+  "_lisez_moi": "Actualités affichées à droite de l'accueil, par jeu (3 au plus). « image » : adresse web ou image du launcher. « alerte » : étiquette rouge. « lien » : ouvert par « Tout voir ». Textes d'exemple.",
+  "quarantaine": [
+    {
+      "categorie": "Mise à jour",
+      "titre": "1.4.2 — La gare de Vauclair rouvre",
+      "texte": "Nouveau hub, quais éclairés, marchands réinstallés et musique de la gare.",
+      "date": "08 déc.",
+      "image": "assets/images/brumaria/q/actu-1.jpg"
+    },
+    {
+      "categorie": "Événement",
+      "alerte": true,
+      "titre": "Nuit de purge ce samedi",
+      "texte": "Butin doublé dans l'aile Est de l'Asile, de 21 h à minuit. Venez à plusieurs.",
+      "date": "06 déc.",
+      "image": "assets/images/brumaria/q/actu-2.jpg"
+    },
+    {
+      "categorie": "Correctifs",
+      "titre": "Portes, lampes et sons réparés",
+      "texte": "Les portes de l'infirmerie ne bloquent plus. Lampe torche plus douce.",
+      "date": "02 déc.",
+      "image": "assets/images/brumaria/q/actu-3.jpg"
+    }
+  ],
+  "brumaria": [
+    {
+      "categorie": "Chronique",
+      "titre": "Le Portail scellé s'éveille",
+      "texte": "Une première lumière s'est rallumée sur l'Éclat du Cœur. Qui la suivra ?",
+      "date": "07 déc.",
+      "image": "assets/images/brumaria/b/actu-1.jpg"
+    },
+    {
+      "categorie": "Événement",
+      "titre": "Course des ponts de lumière",
+      "texte": "Traverse les deux ponts du Seuil le plus vite possible : récompenses dorées.",
+      "date": "04 déc.",
+      "image": "assets/images/brumaria/b/actu-2.jpg"
+    },
+    {
+      "categorie": "Notes",
+      "titre": "Les Arbres-Lumière fleurissent",
+      "texte": "Le Bosquet donne plus de récoltes, et les Échardes cachent deux secrets.",
+      "date": "01 déc.",
+      "image": "assets/images/brumaria/b/actu-3.jpg"
+    }
+  ]
+}

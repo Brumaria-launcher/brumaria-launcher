@@ -1,0 +1,346 @@
+# Textes français du Brumaria Launcher (traduction de en_US.toml de HeliosLauncher, MIT).
+# Chargé après en_US.toml : toute clé absente ici reste en anglais.
+
+[ejs.landing]
+updateAvailableTooltip = "Mise à jour disponible"
+usernamePlaceholder = "Pseudo"
+usernameEditButton = "Modifier"
+settingsTooltip = "Réglages"
+serverStatus = "SERVEUR"
+serverStatusPlaceholder = "HORS LIGNE"
+mojangStatus = "ÉTAT DE MOJANG"
+mojangStatusTooltipTitle = "Services"
+mojangStatusNETitle = "Non&nbsp;essentiels"
+newsButton = "ACTUALITÉS"
+launchButton = "JOUER"
+launchButtonPlaceholder = "&#8226; Aucun jeu choisi"
+launchDetails = "Patiente.."
+newsNavigationStatus = "{currentPage} sur {totalPages}"
+newsErrorLoadSpan = "Recherche des actualités.."
+newsErrorFailedSpan = "Actualités introuvables"
+newsErrorRetryButton = "Réessayer"
+newsErrorNoneSpan = "Aucune actualité"
+
+[ejs.login]
+loginCancelText = "Annuler"
+loginSubheader = "CONNEXION"
+loginEmailError = "* Valeur invalide"
+loginEmailPlaceholder = "COURRIEL OU PSEUDO"
+loginPasswordError = "* Obligatoire"
+loginPasswordPlaceholder = "MOT DE PASSE"
+loginForgotPasswordText = "mot de passe oublié ?"
+loginRememberMeText = "se souvenir de moi ?"
+loginButtonText = "SE CONNECTER"
+loginNeedAccountText = "Pas encore de compte ?"
+loginPasswordDisclaimer1 = "Ton mot de passe n'est jamais stocké par le launcher."
+loginPasswordDisclaimer2 = "{appName} n'est ni approuvé par Mojang ni associé à Mojang."
+
+[ejs.loginOptions]
+loginOptionsTitle = "Connexion"
+loginWithMicrosoft = "Se connecter avec un compte Microsoft"
+loginWithMojang = "Compte Mojang (n'existe plus)"
+cancelButton = "Annuler"
+
+[ejs.overlay]
+serverSelectHeader = "Jeux disponibles"
+serverSelectConfirm = "Choisir"
+serverSelectCancel = "Annuler"
+accountSelectHeader = "Choisir un compte"
+accountSelectConfirm = "Choisir"
+accountSelectCancel = "Annuler"
+
+[ejs.settings]
+navHeaderText = "Réglages"
+navAccount = "Compte"
+navMinecraft = "Jeu"
+navMods = "Mods et shaders"
+navJava = "Java et mémoire"
+navLauncher = "Launcher"
+navAbout = "À propos"
+navUpdates = "Mises à jour"
+navDone = "Terminé"
+tabAccountHeaderText = "Compte"
+tabAccountHeaderDesc = "Ajoute un compte Microsoft ou gère ceux qui existent. Un compte qui possède le jeu (Java) est obligatoire."
+microsoftAccount = "Microsoft"
+addMicrosoftAccount = "+ Ajouter un compte Microsoft"
+mojangAccount = "Mojang"
+addMojangAccount = "+ Ajouter un compte Mojang"
+minecraftTabHeaderText = "Réglages du jeu"
+minecraftTabHeaderDesc = "Résolution, plein écran et connexion directe (communs aux deux jeux)."
+gameResolutionTitle = "Résolution de la fenêtre"
+launchFullscreenTitle = "Lancer en plein écran."
+autoConnectTitle = "Se connecter directement au serveur au lancement."
+launchDetachedTitle = "Détacher le jeu du launcher."
+launchDetachedDesc = "Si le jeu n'est pas détaché, fermer le launcher ferme aussi le jeu."
+tabModsHeaderText = "Mods et shaders"
+tabModsHeaderDesc = "Active ou désactive les mods facultatifs et les shaders du jeu choisi."
+switchServerButton = "Changer"
+requiredMods = "Mods obligatoires"
+optionalMods = "Mods facultatifs"
+dropinMods = "Mods ajoutés à la main"
+addMods = "Ajouter des mods"
+dropinRefreshNote = "(F5 pour actualiser)"
+shaderpacks = "Shaders"
+shaderpackDesc = "Shaders oui ou non. Ils demandent un ordinateur puissant. « Off » = pas de shader. Tu peux ajouter tes propres packs ici."
+selectShaderpack = "Choisir un shader"
+tabJavaHeaderText = "Java et mémoire"
+tabJavaHeaderDesc = "Mémoire donnée au jeu choisi, et Java utilisé (avancé)."
+memoryTitle = "Mémoire"
+maxRAM = "Mémoire maximale"
+minRAM = "Mémoire minimale"
+memoryDesc = "Réglé pour le jeu choisi. Conseillé : au moins 4 Go. Mettre le même chiffre en minimum et en maximum peut réduire les saccades."
+memoryTotalTitle = "Total"
+memoryAvailableTitle = "Libre"
+javaExecutableTitle = "Programme Java"
+javaExecSelDialogTitle = "Choisir le programme Java"
+javaExecSelButtonText = "Choisir le fichier"
+javaExecDesc = "Java est vérifié avant chaque lancement."
+javaPathDesc = "Le chemin doit finir par <strong>{pathSuffix}</strong>."
+jvmOptsTitle = "Options Java supplémentaires"
+jvmOptsDesc = "Options données à Java au lancement. Ne mets pas <em>-Xms</em> ni <em>-Xmx</em> ici."
+launcherTabHeaderText = "Réglages du launcher"
+launcherTabHeaderDesc = "Options du launcher lui-même."
+allowPrereleaseTitle = "Accepter les versions d'essai."
+allowPrereleaseDesc = "Les versions d'essai contiennent des nouveautés pas encore bien testées."
+dataDirectoryTitle = "Dossier des données"
+selectDataDirectory = "Choisir le dossier des données"
+chooseFolder = "Choisir le dossier"
+dataDirectoryDesc = "Les fichiers des jeux et Java sont rangés ici.<br>Captures d'écran et réglages du jeu sont dans le dossier de chaque jeu."
+aboutTabHeaderText = "À propos"
+aboutTabHeaderDesc = "Version du launcher et notes de version."
+aboutTitle = "{appName}"
+stableRelease = "Version stable"
+versionText = "Version "
+sourceGithub = "Code source"
+support = "Aide"
+devToolsConsole = "Console (outils de dév.)"
+releaseNotes = "Notes de version"
+changelog = "Nouveautés"
+noReleaseNotes = "Pas de notes de version"
+viewReleaseNotes = "Voir les notes de version"
+launcherUpdatesHeaderText = "Mises à jour du launcher"
+launcherUpdatesHeaderDesc = "Télécharger et installer les mises à jour du launcher."
+checkForUpdates = "Chercher une mise à jour"
+whatsNew = "Nouveautés"
+updateReleaseNotes = "Notes de la mise à jour"
+
+[ejs.waiting]
+waitingText = "En attente de Microsoft.."
+
+[ejs.welcome]
+continueButton = "CONTINUER"
+
+[js.discord]
+waiting = "En attente du client.."
+state = "Jeu : {shortId}"
+
+[js.index]
+microsoftLoginTitle = "Connexion Microsoft"
+microsoftLogoutTitle = "Déconnexion Microsoft"
+
+[js.login]
+login = "SE CONNECTER"
+loggingIn = "CONNEXION"
+success = "C'EST BON"
+tryAgain = "Réessayer"
+
+[js.login.error]
+invalidValue = "* Valeur invalide"
+requiredValue = "* Obligatoire"
+
+[js.login.error.unknown]
+title = "Erreur inconnue à la connexion"
+desc = "Une erreur inconnue est arrivée. Les détails sont dans la console (Ctrl + Maj + I)."
+
+[js.landing.launch]
+pleaseWait = "Patiente.."
+failureTitle = "Erreur au lancement"
+failureText = "Détails dans la console (Ctrl + Maj + I)."
+okay = "D'accord"
+
+[js.landing.selectedAccount]
+noAccountSelected = "Aucun compte"
+
+[js.landing.selectedServer]
+noSelection = "Aucun jeu choisi"
+loading = "Chargement.."
+
+[js.landing.serverStatus]
+server = "SERVEUR"
+offline = "HORS LIGNE"
+players = "JOUEURS"
+
+[js.landing.systemScan]
+checking = "Vérification de l'ordinateur.."
+noCompatibleJava = "Aucun Java<br>compatible trouvé"
+installJavaMessage = "Pour lancer le jeu, il faut Java {major} (64 bits). Veux-tu que le launcher l'installe ?"
+installJava = "Installer Java"
+installJavaManually = "Je l'installe moi-même"
+javaDownloadPrepare = "Préparation du téléchargement de Java.."
+javaDownloadFailureTitle = "Erreur au téléchargement de Java"
+javaDownloadFailureText = "Détails dans la console (Ctrl + Maj + I)."
+javaRequired = "Java est nécessaire<br>pour lancer le jeu"
+javaRequiredMessage = "Il faut Java {major} (64 bits) pour lancer le jeu. Installe Temurin {major} depuis adoptium.net, puis relance."
+javaRequiredDismiss = "J'ai compris"
+javaRequiredCancel = "Retour"
+
+[js.landing.downloadJava]
+findJdkFailure = "Impossible de trouver Java à télécharger."
+javaDownloadCorruptedError = "Le Java téléchargé est abîmé (empreinte fausse)."
+extractingJava = "Décompression de Java"
+javaInstalled = "Java installé !"
+
+[js.landing.dlAsync]
+loadingServerInfo = "Chargement des informations du serveur.."
+fatalError = "Erreur grave"
+unableToLoadDistributionIndex = "Impossible de charger la liste des fichiers (distribution.json). Détails dans la console (Ctrl + Maj + I)."
+pleaseWait = "Patiente.."
+errorDuringLaunchTitle = "Erreur au lancement"
+seeConsoleForDetails = "Détails dans la console (Ctrl + Maj + I)."
+validatingFileIntegrity = "Vérification des fichiers.."
+errorDuringFileVerificationTitle = "Erreur pendant la vérification"
+downloadingFiles = "Téléchargement des fichiers.."
+errorDuringFileDownloadTitle = "Erreur pendant le téléchargement"
+preparingToLaunch = "Préparation du lancement.."
+launchingGame = "Lancement du jeu.."
+launchWrapperNotDownloaded = "Un fichier principal ne s'est pas téléchargé correctement. Coupe un instant ton antivirus et relance le jeu."
+doneEnjoyServer = "C'est parti. Bon jeu !"
+checkConsoleForDetails = "Détails dans la console (Ctrl + Maj + I)."
+
+[js.landing.news]
+checking = "Recherche des actualités"
+
+[js.landing.discord]
+loading = "Chargement du jeu.."
+joining = "En route !"
+joined = "En jeu"
+
+[js.overlay]
+dismiss = "Fermer"
+
+[js.settings.fileSelectors]
+executables = "Programmes"
+allFiles = "Tous les fichiers"
+
+[js.settings.mstfLogin]
+errorTitle = "Quelque chose n'a pas marché"
+errorMessage = "La connexion Microsoft a échoué. Réessaie."
+okButton = "D'accord"
+
+[js.settings.mstfLogout]
+errorTitle = "Quelque chose n'a pas marché"
+errorMessage = "La déconnexion Microsoft a échoué. Réessaie."
+okButton = "D'accord"
+
+[js.settings.authAccountSelect]
+selectButton = "Choisir ce compte"
+selectedButton = "Compte choisi &#10004;"
+
+[js.settings.authAccountLogout]
+lastAccountWarningTitle = "Attention<br>c'est ton dernier compte"
+lastAccountWarningMessage = "Il faut au moins un compte pour utiliser le launcher. Tu devras te reconnecter ensuite.<br><br>Te déconnecter quand même ?"
+confirmButton = "Oui"
+cancelButton = "Annuler"
+
+[js.settings.authAccountPopulate]
+username = "Pseudo"
+uuid = "UUID"
+selectAccount = "Choisir ce compte"
+selectedAccount = "Compte choisi ✓"
+logout = "Se déconnecter"
+
+[js.settings.dropinMods]
+removeButton = "Retirer"
+deleteFailedTitle = "Impossible de retirer<br>le mod {fullName}"
+deleteFailedMessage = "Vérifie que le fichier n'est pas utilisé, puis réessaie."
+failedToggleTitle = "Impossible d'activer ou désactiver<br>un ou plusieurs mods"
+okButton = "D'accord"
+
+[js.settings.serverListing]
+mainServer = "Jeu principal"
+
+[js.settings.java]
+selectedJava = "Choisi : Java {version} ({vendor})"
+invalidSelection = "Choix invalide"
+requiresJava = "Il faut Java {major} 64 bits."
+availableOptions = "Java {major} trouvés sur l'ordinateur"
+
+[js.settings.about]
+preReleaseTitle = "Version d'essai"
+stableReleaseTitle = "Version stable"
+releaseNotesFailed = "Impossible de charger les notes de version."
+
+[js.settings.updates]
+newReleaseTitle = "Nouvelle version disponible"
+newPreReleaseTitle = "Nouvelle version d'essai disponible"
+downloadingButton = "Téléchargement.."
+downloadButton = "Télécharger"
+latestVersionTitle = "Tu as la dernière version"
+checkForUpdatesButton = "Chercher une mise à jour"
+checkingForUpdatesButton = "Recherche d'une mise à jour.."
+
+[js.settings.msftLogin]
+errorTitle = "Échec de la connexion Microsoft"
+errorMessage = "Impossible de vérifier ton compte Microsoft. Réessaie."
+okButton = "D'accord"
+
+[js.uibinder.startup]
+fatalErrorTitle = "Erreur grave : liste des fichiers introuvable"
+fatalErrorMessage = "Impossible de joindre nos serveurs pour télécharger la liste des fichiers (distribution.json), et aucune copie locale n'existe.<br><br>Vérifie ta connexion Internet (en test : que le serveur de fichiers local tourne), puis relance le launcher."
+closeButton = "Fermer"
+
+[js.uibinder.validateAccount]
+failedMessageTitle = "Connexion expirée"
+failedMessage = "Impossible de renouveler la connexion de <strong>{account}</strong>. Choisis un autre compte ou reconnecte-toi."
+failedMessageSelectAnotherAccount = "Impossible de renouveler la connexion de <strong>{account}</strong>. Reconnecte-toi."
+loginButton = "Se connecter"
+selectAnotherAccountButton = "Choisir un autre compte"
+
+[js.uicore.autoUpdate]
+checkingForUpdateButton = "Recherche d'une mise à jour..."
+installNowButton = "Installer maintenant"
+checkForUpdatesButton = "Chercher une mise à jour"
+
+[js.auth.microsoft.error]
+noProfileTitle = "Connexion impossible :<br>pas de profil de jeu"
+noProfileDesc = "Ce compte Microsoft n'a pas encore de profil Java (pseudo). Si tu viens d'acheter le jeu, crée ton profil une fois dans le launcher officiel, puis reviens."
+noXboxAccountTitle = "Connexion impossible :<br>pas de compte Xbox"
+noXboxAccountDesc = "Ce compte Microsoft n'a pas de compte Xbox associé."
+xblBannedTitle = "Connexion impossible :<br>Xbox Live indisponible"
+xblBannedDesc = "Xbox Live n'est pas disponible dans le pays de ce compte."
+under18Title = "Connexion impossible :<br>accord parental nécessaire"
+under18Desc = "Un compte de moins de 18 ans doit être ajouté à une famille Microsoft par un adulte."
+unknownTitle = "Erreur inconnue à la connexion"
+unknownDesc = "Une erreur inconnue est arrivée. Détails dans la console (Ctrl + Maj + I)."
+notApprovedTitle = "Connexion Microsoft pas encore autorisée par Mojang"
+notApprovedDesc = "Ton compte Microsoft est bon, mais Mojang n'a pas encore autorisé le Brumaria Launcher à se connecter (réponse 403). C'est normal tant que la demande d'autorisation est en cours d'examen. Réessaie quand elle sera acceptée (jusqu'à 24 h après l'accord)."
+
+[js.auth.mojang.error]
+methodNotAllowedTitle = "Erreur interne :<br>méthode refusée"
+methodNotAllowedDesc = "Méthode refusée. Signale cette erreur."
+notFoundTitle = "Erreur interne :<br>introuvable"
+notFoundDesc = "Adresse de connexion introuvable. Signale cette erreur."
+accountMigratedTitle = "Connexion impossible :<br>compte migré"
+accountMigratedDesc = "Ce compte a été migré. Connecte-toi avec Microsoft."
+invalidCredentialsTitle = "Connexion impossible :<br>identifiants faux"
+invalidCredentialsDesc = "Courriel ou mot de passe incorrect."
+tooManyAttemptsTitle = "Connexion impossible :<br>trop d'essais"
+tooManyAttemptsDesc = "Trop d'essais de connexion récemment. Réessaie plus tard."
+invalidTokenTitle = "Connexion impossible :<br>jeton invalide"
+invalidTokenDesc = "Le jeton de connexion n'est pas valable."
+tokenHasProfileTitle = "Connexion impossible :<br>jeton déjà lié"
+tokenHasProfileDesc = "Ce jeton a déjà un profil."
+credentialsMissingTitle = "Connexion impossible :<br>identifiants manquants"
+credentialsMissingDesc = "Pseudo ou mot de passe manquant."
+invalidSaltVersionTitle = "Connexion impossible :<br>version invalide"
+invalidSaltVersionDesc = "Version invalide."
+unsupportedMediaTypeTitle = "Erreur interne :<br>format refusé"
+unsupportedMediaTypeDesc = "Format refusé. Signale cette erreur."
+accountGoneTitle = "Connexion impossible :<br>compte migré"
+accountGoneDesc = "Ce compte a été migré vers Microsoft. Connecte-toi avec Microsoft."
+unreachableTitle = "Connexion impossible :<br>serveurs injoignables"
+unreachableDesc = "Les serveurs de connexion ne répondent pas. Vérifie ta connexion Internet."
+gameNotPurchasedTitle = "Connexion impossible :<br>jeu non acheté"
+gameNotPurchasedDesc = "Ce compte ne possède pas le jeu (édition Java). Un compte acheté est obligatoire."
+unknownErrorTitle = "Erreur inconnue à la connexion"
+unknownErrorDesc = "Une erreur inconnue est arrivée. Détails dans la console (Ctrl + Maj + I)."

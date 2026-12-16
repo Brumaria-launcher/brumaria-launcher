@@ -1,0 +1,19 @@
+/node_modules/
+/.vs/
+/.vscode/
+/target/
+/logs/
+/dist/
+# Brumaria : fichiers fabriqués par dev/generer-distribution.js (le distribution.json, lui, est suivi)
+/dev/fichiers/mods/
+/dev/fichiers/fabric/
+/dev/fichiers/*.jpg
+/dev/*.webm
+/dev/video-tmp/
+/dev/capture-echec.png
+
+# Captures et apercus fabriques par dev/capture-accueil.js (lourds, pas suivis)
+/dev/capture-*.png
+/dev/apercu-anime*.gif
+/dev/apercu-anime*.mp4
+/dev/apercu-anime*.webm

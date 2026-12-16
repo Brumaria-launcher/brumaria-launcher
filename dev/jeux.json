@@ -1,0 +1,72 @@
+{
+  "_lisez_moi": "Description des 2 jeux pour le launcher. `npm run distribution` lit ce fichier (essai local : BRUMARIA_FICHIERS_URL=http://localhost:8080) et écrit dev/fichiers/distribution.json (tailles et empreintes MD5 calculées). Les mods marqués « modrinth » sont téléchargés par le joueur chez Modrinth (jamais rehébergés par nous).",
+  "adresseFichiers": "https://brumaria.fr/launcher",
+  "java": {
+    "supported": ">=25",
+    "suggestedMajor": 25,
+    "distribution": "TEMURIN"
+  },
+  "jeux": [
+    {
+      "id": "quarantaine",
+      "name": "Quarantaine",
+      "description": "Extraction · PvPvE de nuit",
+      "version": "0.1.0",
+      "address": "play.brumaria.fr:25567",
+      "minecraftVersion": "26.3",
+      "fabricLoader": "0.20.1",
+      "mainServer": true,
+      "autoconnect": true,
+      "mods": [
+        {
+          "modrinth": "fabric-api",
+          "version": "0.168.0+26.3",
+          "nom": "Fabric API"
+        },
+        {
+          "modrinth": "lithium",
+          "nom": "Lithium"
+        },
+        {
+          "local": "../../mods/quarantaine/build/libs",
+          "id": "fr.quarantaine:quarantaine",
+          "nom": "Quarantaine (notre mod)",
+          "_note": "Pris dans le dossier de build du mod s'il existe (lancer `gradlew build` dans mods/quarantaine). Sinon le mod est sauté et signalé."
+        }
+      ],
+      "_note_rendu": "Sans Sodium, Iris ni LambDynamicLights : le shader maison du mod (faisceau de lampe, ombres) se coupe s'ils sont là (Tom, 15/12)."
+    }
+  ],
+  "_jeux_plus_tard": {
+    "_note": "Retiré du launcher à la demande de Tom (16/12) jusqu'à l'ouverture du RPG : remettre cet objet dans \"jeux\" avec sa vraie adresse.",
+    "brumaria": {
+      "id": "brumaria",
+      "name": "Brumaria",
+      "description": "MMORPG · médiéval-fantastique",
+      "version": "0.0.0",
+      "address": "localhost:25568",
+      "minecraftVersion": "26.3",
+      "fabricLoader": "0.20.1",
+      "mainServer": false,
+      "autoconnect": true,
+      "_A_REMPLIR": "Valeurs PROVISOIRES : version de Minecraft, adresse, version du client et liste des mods de Brumaria sont à recopier depuis le dépôt du MMORPG (non accessible depuis la session qui a écrit ce fichier).",
+      "mods": [
+        {
+          "modrinth": "fabric-api",
+          "version": "0.168.0+26.3",
+          "nom": "Fabric API"
+        },
+        {
+          "modrinth": "sodium",
+          "nom": "Sodium"
+        },
+        {
+          "modrinth": "iris",
+          "nom": "Iris (shaders)",
+          "facultatif": true,
+          "parDefaut": false
+        }
+      ]
+    }
+  }
+}

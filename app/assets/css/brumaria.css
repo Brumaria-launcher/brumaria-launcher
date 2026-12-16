@@ -1,0 +1,283 @@
+/* =============================================================================
+ * Brumaria Launcher : habillage (accueil refait, scène animée, thèmes par jeu).
+ * D'après les maquettes art/apercus/16/. Chargé après launcher.css (Helios).
+ * Un seul fichier de style maison : changer une couleur de jeu = changer ses variables ci-dessous.
+ * ========================================================================== */
+
+/* Couleurs animables (fondu de DA quand on change de jeu) */
+@property --br-accent   { syntax: '<color>'; inherits: true; initial-value: #bfe9f0; }
+@property --br-texte    { syntax: '<color>'; inherits: true; initial-value: #e6f7fa; }
+@property --br-gris     { syntax: '<color>'; inherits: true; initial-value: #a6bfc7; }
+@property --br-faible   { syntax: '<color>'; inherits: true; initial-value: #6e8790; }
+@property --br-danger   { syntax: '<color>'; inherits: true; initial-value: #e8554e; }
+@property --br-danger2  { syntax: '<color>'; inherits: true; initial-value: #f2b8b4; }
+@property --br-panneau  { syntax: '<color>'; inherits: true; initial-value: rgba(8, 14, 18, 0.62); }
+@property --br-trait    { syntax: '<color>'; inherits: true; initial-value: rgba(191, 233, 240, 0.22); }
+@property --br-bouton1  { syntax: '<color>'; inherits: true; initial-value: #d6f4f8; }
+@property --br-bouton2  { syntax: '<color>'; inherits: true; initial-value: #a0d6e0; }
+@property --br-bouton-texte { syntax: '<color>'; inherits: true; initial-value: #060c0f; }
+@property --br-ok       { syntax: '<color>'; inherits: true; initial-value: #5bd68a; }
+
+/* Quarantaine : couleurs du mod (Pinceau.java / MenuQuarantaine.java) */
+body[data-jeu="quarantaine"] {
+    --br-accent: #bfe9f0; --br-texte: #e6f7fa; --br-gris: #a6bfc7; --br-faible: #6e8790;
+    --br-danger: #e8554e; --br-danger2: #f2b8b4;
+    --br-panneau: rgba(8, 14, 18, 0.62); --br-trait: rgba(191, 233, 240, 0.22);
+    --br-bouton1: #d6f4f8; --br-bouton2: #a0d6e0; --br-bouton-texte: #060c0f; --br-ok: #5bd68a;
+    --br-police-titre: 'Inter', 'Segoe UI', sans-serif; --br-poids-titre: 900; --br-espace-titre: 0.08em;
+    --br-police-etiquette: 'JetBrains Mono', Consolas, monospace; --br-poids-etiquette: 500;
+}
+/* Brumaria : l'Éclat du Cœur (fond clair doré, panneaux brun chaud et crème, d'après la maquette) */
+body[data-jeu="brumaria"] {
+    --br-accent: #f0ca7a; --br-texte: #fff7e4; --br-gris: #e4d4b6; --br-faible: #c4b08c;
+    --br-danger: #c86046; --br-danger2: #ecc4a0;
+    --br-panneau: rgba(40, 27, 13, 0.75); --br-trait: rgba(240, 202, 122, 0.28);
+    --br-bouton1: #f4da9c; --br-bouton2: #ba8a40; --br-bouton-texte: #221608; --br-ok: #8cc896;
+    --br-police-titre: 'Caladea', Georgia, serif; --br-poids-titre: 700; --br-espace-titre: 0.12em;
+    --br-police-etiquette: 'Caladea', Georgia, serif; --br-poids-etiquette: 700;
+}
+body[data-jeu="brumaria"] .brCarte:not(.brChoisi) { background: rgba(20, 16, 12, .78); }
+body[data-jeu="brumaria"] #brSelTete .brEtiquette, body[data-jeu="brumaria"] #brNbJeux { color: #3a2810; text-shadow: 0 0 8px rgba(255, 240, 210, .5); }
+body[data-jeu="brumaria"] #brEtat { color: var(--br-texte); text-shadow: 0 1px 6px rgba(60, 38, 14, .8); }
+body[data-jeu="brumaria"] #brDernier { color: rgba(80, 56, 28, .9); }
+body[data-jeu="brumaria"] #brMentions { color: rgba(70, 46, 22, .55); }
+
+body {
+    transition: --br-accent .6s, --br-texte .6s, --br-gris .6s, --br-faible .6s, --br-danger .6s, --br-danger2 .6s,
+                --br-panneau .6s, --br-trait .6s, --br-bouton1 .6s, --br-bouton2 .6s, --br-bouton-texte .6s, --br-ok .6s;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #05080a !important;
+}
+body, button { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; }
+
+/* ---------------------------------------------------------------- barre du haut (cadre de Helios) */
+#frameBar { background-color: transparent !important; }
+#frameTitleText {
+    font-family: 'JetBrains Mono', Consolas, monospace; font-weight: 500;
+    font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--br-texte);
+    padding-left: 22px; position: relative; top: 9px;
+}
+#frameTitleText::before {
+    content: ''; position: absolute; left: 4px; top: 1px; width: 8px; height: 8px;
+    border: 1.2px solid var(--br-accent); border-radius: 2px; box-shadow: inset 0 0 0 2px transparent;
+    background: radial-gradient(var(--br-accent) 0 35%, transparent 40%);
+}
+#frameButtonDockWin { margin-top: 6px; margin-right: 6px; }
+#main { background: none !important; height: calc(100% - 22px); }
+
+/* ---------------------------------------------------------------- scène animée */
+#brScene { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: #05080a; pointer-events: none; }
+.brMonde {
+    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+    transform: translate(-50%, -50%) scale(var(--br-k, 1.06));
+    opacity: 0; transition: opacity .8s ease;
+}
+body[data-jeu="quarantaine"] .brMonde[data-pour="quarantaine"],
+body[data-jeu="brumaria"] .brMonde[data-pour="brumaria"] { opacity: 1; }
+.brPlan { position: absolute; inset: 0; will-change: transform; }
+.brPlein { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+.brEcran { mix-blend-mode: screen; }
+.brVoile { pointer-events: none; }
+
+/* bandes qui défilent (nuages, brouillards, brumes) : tuiles de 2 écrans de large */
+.brDefile {
+    position: absolute; left: -80px; right: -80px;
+    background-repeat: repeat-x; background-size: 2560px 100%;
+    animation: brDefile linear infinite;
+}
+@keyframes brDefile { from { background-position-x: 0; } to { background-position-x: -2560px; } }
+@keyframes brDefileInverse { from { background-position-x: -2560px; } to { background-position-x: 0; } }
+#brQNuages      { top: 0;     height: 470px; background-image: url('../images/brumaria/q/nuages.png');      animation-duration: 260s; }
+#brQBrouillard1 { top: 330px; height: 230px; background-image: url('../images/brumaria/q/brouillard-1.png'); animation-duration: 140s; opacity: .9; }
+#brQBrouillard2 { top: 420px; height: 220px; background-image: url('../images/brumaria/q/brouillard-2.png'); animation-duration: 95s; animation-name: brDefileInverse; }
+#brQBrouillard3 { top: 560px; height: 160px; background-image: url('../images/brumaria/q/brouillard-3.png'); animation-duration: 60s; }
+#brQLueur { opacity: .5; }
+#brQLune { opacity: .8; }
+/* Brumaria : couches de l'Éclat (créées en JS) */
+.brRayon { animation: brRayonPulse 2s ease-in-out infinite alternate; transform-origin: 640px 0; }
+@keyframes brRayonPulse { from { opacity: .75; transform: scaleX(.96); } to { opacity: 1; transform: scaleX(1.04); } }
+@keyframes brRespire { from { opacity: .9; } to { opacity: 1; } }
+@keyframes brScintille { from { opacity: .85; } to { opacity: 1; } }
+@keyframes brPulse { from { opacity: .55; } to { opacity: 1; } }
+.brFlotte { animation: brFlotte ease-in-out infinite alternate; }
+@keyframes brFlotte { from { transform: translateY(calc(var(--br-amp, 4px) * -1)); } to { transform: translateY(var(--br-amp, 4px)); } }
+body.brPause .brDefile, body.brPause .brRayon, body.brPause .brFlotte { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .brDefile, .brRayon, .brFlotte { animation: none; } }
+
+/* ---------------------------------------------------------------- accueil */
+#landingContainer { position: absolute; inset: 0; }
+#brAccueil { position: absolute; inset: 0; color: var(--br-texte); }
+.brEtiquette {
+    font-family: var(--br-police-etiquette); font-weight: var(--br-poids-etiquette);
+    font-size: 11px; letter-spacing: 0.32em; color: var(--br-gris); text-transform: uppercase;
+}
+.brPastille { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--br-faible); margin-right: 7px; vertical-align: 1px; }
+.brPastille.brOk { background: var(--br-ok); box-shadow: 0 0 6px var(--br-ok); }
+.brPastille.brKo { background: var(--br-danger); box-shadow: 0 0 6px var(--br-danger); }
+.brPanneau {
+    background: var(--br-panneau); border: 1px solid var(--br-trait); border-radius: 12px;
+    backdrop-filter: blur(14px) saturate(1.1); box-shadow: 0 10px 40px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.brRond {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--br-trait); background: var(--br-panneau);
+    backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+    transition: border-color .2s, transform .2s;
+}
+.brRond:hover { border-color: var(--br-accent); transform: translateY(-1px); }
+.brRond:focus { outline: none; }
+.brRond svg { width: 20px; height: 20px; fill: var(--br-texte); stroke: var(--br-texte); stroke-width: 0; }
+.brRond .brOnde { fill: none; stroke-width: 1.6; stroke-linecap: round; }
+
+/* haut droite */
+#brHautDroite { position: absolute; top: 4px; right: 96px; display: flex; align-items: center; gap: 10px; -webkit-app-region: no-drag; }
+#user_content {
+    display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 6px; min-width: 200px;
+    background: var(--br-panneau); border: 1px solid var(--br-trait); border-radius: 20px; backdrop-filter: blur(10px);
+}
+#avatarContainer {
+    width: 30px; height: 30px; border-radius: 6px; overflow: hidden; position: relative; flex: none;
+    background-size: 100% 100%; background-repeat: no-repeat;
+    background-color: #2a2f33; image-rendering: pixelated;
+    /* tête du compte (--br-tete) par-dessus une tête de repli dessinée en CSS */
+    background-image: var(--br-tete, linear-gradient(transparent, transparent)), linear-gradient(#5b3e2b 0 30%, transparent 30%),
+        linear-gradient(90deg, transparent 20%, #fff 20% 32%, #3a2b20 32% 40%, transparent 40% 60%, #3a2b20 60% 68%, #fff 68% 80%, transparent 80%),
+        linear-gradient(#c39a7b, #a77d60);
+}
+#avatarOverlay { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: none; cursor: pointer; background: rgba(0, 0, 0, .5); }
+#avatarOverlay:hover { opacity: 1; }
+#brCompte { display: flex; flex-direction: column; line-height: 1.15; flex: 1; }
+#user_text { font-weight: 600; font-size: 14px; color: var(--br-texte); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#brCompteType { font-size: 11px; color: var(--br-gris); }
+#brCompteFleche { width: 11px; height: 11px; fill: none; stroke: var(--br-gris); stroke-width: 1.4; }
+#settingsMediaContainer { display: block; }
+#image_seal_container { display: none; position: relative; cursor: pointer; }
+#image_seal_container[update] { display: block; }
+#brMajTexte {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .2em; padding: 5px 8px; border-radius: 10px;
+    background: var(--br-danger); color: #fff; animation: brPulse 1.2s ease-in-out infinite alternate;
+}
+#updateAvailableTooltip { display: none; }
+
+/* logo */
+#brLogo { position: absolute; left: 20px; top: 24px; width: 560px; height: 230px; pointer-events: none; }
+.brLogoJeu { position: absolute; left: 0; top: 0; opacity: 0; transform: translateY(6px); transition: opacity .7s ease, transform .7s ease; }
+body[data-jeu="quarantaine"] .brLogoJeu[data-pour="quarantaine"],
+body[data-jeu="brumaria"] .brLogoJeu[data-pour="brumaria"] { opacity: 1; transform: none; }
+.brLogoJeu img { display: block; width: 543px; height: auto; }
+.brLogoJeu[data-pour="brumaria"] img { width: 532px; }
+.brDevise { margin: -10px 0 0 20px; font-size: 16px; font-weight: 400; color: var(--br-texte); opacity: .85; }
+.brLogoJeu[data-pour="brumaria"] .brDevise { font-family: 'Caladea', Georgia, serif; font-style: italic; font-size: 17px; margin-top: -16px; }
+/* actualités : panneau retiré à la demande de Tom (16/12) ; pour le remettre, enlever la ligne suivante et rappeler chargerActus() */
+#brActus { display: none !important; }
+#brActus { position: absolute; right: 42px; top: 56px; width: 366px; height: 420px; overflow: hidden; padding: 18px 20px; box-sizing: border-box; }
+#brActusTete { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--br-trait); }
+#brActusTete .brEtiquette { color: var(--br-texte); font-size: 12px; }
+#brActusTout { color: var(--br-texte); font-size: 12px; text-decoration: none; opacity: .85; }
+#brActusTout:hover { opacity: 1; color: var(--br-accent); }
+#brActusListe { transition: opacity .35s ease; }
+#brActusListe.brCache { opacity: 0; }
+.brActu { display: flex; gap: 14px; padding: 11px 0 10px; border-bottom: 1px solid rgba(255, 255, 255, .06); cursor: default; }
+.brActu:last-child { border-bottom: none; }
+.brActu img { width: 86px; height: 86px; border-radius: 6px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px var(--br-trait); background: #0b1013; }
+.brActuCorps { flex: 1; min-width: 0; }
+.brActuMeta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.brActuCat {
+    font-family: var(--br-police-etiquette); font-weight: var(--br-poids-etiquette); font-size: 9.5px; letter-spacing: .22em;
+    padding: 2px 6px; border: 1px solid var(--br-accent); color: var(--br-accent); border-radius: 3px; text-transform: uppercase;
+}
+.brActuCat.brAlerte { border-color: var(--br-danger); color: var(--br-danger2); background: rgba(232, 85, 78, .12); }
+.brActuDate { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--br-gris); }
+.brActuTitre { font-family: var(--br-police-titre); font-weight: 700; font-size: 15px; line-height: 1.2; color: var(--br-texte); margin: 2px 0 4px; }
+body[data-jeu="quarantaine"] .brActuTitre { font-family: 'Inter', sans-serif; font-weight: 600; }
+.brActuTexte { font-size: 12px; line-height: 1.35; color: var(--br-gris); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* sélecteur des jeux */
+#brSelecteur { position: absolute; left: 40px; bottom: 26px; width: 360px; }
+#brSelTete { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
+#brSelTete .brEtiquette { color: var(--br-texte); }
+#brNbJeux { font-size: 11px; color: var(--br-faible); }
+#brCartes { display: flex; flex-direction: column; gap: 12px; }
+.brCarte {
+    position: relative; display: flex; align-items: center; gap: 14px; height: 80px; padding: 0 16px 0 14px; box-sizing: border-box;
+    margin-left: 14px; cursor: pointer; text-align: left; color: inherit; width: calc(100% - 14px);
+    background: rgba(6, 10, 12, .55); border: 1px solid rgba(255, 255, 255, .10); border-radius: 10px; backdrop-filter: blur(10px);
+    transition: margin .35s ease, width .35s ease, border-color .35s, background .35s, transform .2s;
+}
+.brCarte:hover { border-color: var(--br-trait); transform: translateX(2px); }
+.brCarte:focus { outline: none; }
+.brCarte.brChoisi { margin-left: 0; width: 100%; border-color: var(--br-accent); background: var(--br-panneau); box-shadow: 0 0 24px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .04) inset; }
+.brCarte.brChoisi::before { content: ''; position: absolute; left: 6px; top: 14px; bottom: 14px; width: 3px; border-radius: 2px; background: var(--br-accent); }
+.brCarte img { width: 60px; height: 60px; border-radius: 6px; object-fit: cover; flex: none; margin-left: 6px; filter: grayscale(.6) brightness(.75); transition: filter .35s; }
+.brCarte.brChoisi img { filter: none; }
+.brCarteCorps { flex: 1; min-width: 0; }
+.brCarteNom { font-size: 21px; letter-spacing: .08em; line-height: 1; color: var(--br-texte); margin-bottom: 6px; white-space: nowrap; }
+.brCarte[data-theme="quarantaine"] .brCarteNom { font-family: 'Inter', sans-serif; font-weight: 900; }
+.brCarte[data-theme="brumaria"] .brCarteNom { font-family: 'Caladea', Georgia, serif; font-weight: 700; letter-spacing: .1em; }
+.brCarteGenre { font-size: 12.5px; color: var(--br-gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brCarteEtat { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--br-gris); margin-top: 4px; }
+.brCarteEtat .brPastille { width: 6px; height: 6px; margin-right: 6px; }
+.brCoche { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--br-faible); flex: none; display: flex; align-items: center; justify-content: center; }
+.brCarte.brChoisi .brCoche { background: var(--br-accent); border-color: var(--br-accent); }
+.brCoche svg { width: 12px; height: 12px; fill: none; stroke: var(--br-bouton-texte); stroke-width: 2.4; opacity: 0; }
+.brCarte.brChoisi .brCoche svg { opacity: 1; }
+#brSelecteur.brVerrou .brCarte:not(.brChoisi) { opacity: .45; cursor: not-allowed; }
+
+/* jouer */
+#brJouerZone { position: absolute; right: 42px; bottom: 22px; width: 366px; }
+#brEtat { display: flex; justify-content: space-between; align-items: center; padding-bottom: 9px; margin-bottom: 12px; border-bottom: 1px solid var(--br-trait); font-size: 13px; }
+#server_status_wrapper { color: var(--br-texte); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#player_count { color: var(--br-gris); font-weight: 400; }
+#brVersion { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--br-gris); white-space: nowrap; }
+#launch_content { display: flex; width: 100%; }
+#launch_button {
+    width: 100%; height: 80px; border: none; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(180deg, var(--br-bouton1), var(--br-bouton2));
+    color: var(--br-bouton-texte); display: flex; align-items: center; justify-content: center; gap: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45), 0 0 34px color-mix(in srgb, var(--br-bouton1) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, .6);
+    transition: transform .15s ease, filter .2s, box-shadow .2s;
+}
+#launch_button span { font-family: var(--br-police-titre); font-weight: var(--br-poids-titre); font-size: 36px; letter-spacing: .3em; margin-right: -.3em; }
+#launch_button svg { width: 22px; height: 26px; fill: var(--br-bouton-texte); }
+#launch_button:hover { filter: brightness(1.07); transform: translateY(-1px); }
+#launch_button:active { transform: translateY(1px); }
+#launch_button:focus { outline: none; }
+#launch_button:disabled { filter: grayscale(.8) brightness(.6); cursor: not-allowed; }
+#launch_details { display: none; align-items: center; gap: 14px; height: 80px; padding: 0 18px; box-sizing: border-box;
+    background: var(--br-panneau); border: 1px solid var(--br-trait); border-radius: 10px; backdrop-filter: blur(12px); }
+#launch_progress_label { font-family: 'JetBrains Mono', monospace; font-size: 22px; color: var(--br-accent); min-width: 62px; display: inline-block; }
+#launch_details_right { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+#launch_progress { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border: none; border-radius: 3px; background: rgba(255, 255, 255, .1); }
+#launch_progress::-webkit-progress-bar { background: rgba(255, 255, 255, .1); border-radius: 3px; }
+#launch_progress::-webkit-progress-value { background: linear-gradient(90deg, var(--br-bouton2), var(--br-bouton1)); border-radius: 3px; transition: width .3s; }
+#launch_details_text { font-size: 12px; color: var(--br-gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#brDernier { text-align: center; margin-top: 10px; font-size: 11.5px; color: var(--br-faible); }
+#brMentions { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); font-size: 9.5px; letter-spacing: .06em; color: rgba(255, 255, 255, .32); white-space: nowrap; }
+
+/* petits écrans (fenêtre réduite) */
+@media (max-height: 660px) {
+    #brActus { height: 340px; }
+    .brActu:nth-child(3) { display: none; }
+}
+@media (max-width: 1150px) {
+    #brLogo { transform: scale(.82); transform-origin: 0 0; }
+    #brActus { width: 330px; }
+    #brJouerZone { width: 330px; }
+}
+
+/* ---------------------------------------------------------------- autres écrans de Helios : même habillage */
+#loadingContainer { background: #05080a !important; }
+#overlayContainer { backdrop-filter: blur(4px); }
+#overlayContent, #serverSelectContent, #accountSelectContent { font-family: 'Inter', sans-serif; }
+#settingsContainer, #loginOptionsContainer, #welcomeContainer, #waitingContainer, #loginContainer { background: rgba(4, 7, 9, .72) !important; backdrop-filter: blur(6px); }
+#settingsContainer .settingsTabHeaderText, #settingsNavHeaderText { font-family: var(--br-police-titre); letter-spacing: .06em; }
+#settingsContainer .toggleSwitchSlider, #settingsContainer input:checked + .toggleSwitchSlider { transition: background-color .2s; }
+#settingsContainer input:checked + .toggleSwitchSlider { background-color: var(--br-accent) !important; }
+#settingsContainer .rangeSliderTrack { background: rgba(255, 255, 255, .25); }
+#settingsContainer .rangeSliderBar { background: var(--br-accent) !important; }
+#settingsNavDone, #welcomeButton, #loginOptionCancelButton { color: var(--br-accent); }
+#welcomeHeader { font-family: var(--br-police-titre); font-weight: var(--br-poids-titre); letter-spacing: .2em; }
+.loginOptionButton { font-family: 'Inter', sans-serif; border-radius: 10px !important; }
+
+/* nuages de l'Éclat : tuiles de largeur variable (--br-tuile, posée par le JS) */
+.brDefileTuile { animation-name: brDefileTuile; }
+@keyframes brDefileTuile { from { background-position-x: 0; } to { background-position-x: calc(var(--br-tuile, 2560px) * -1); } }

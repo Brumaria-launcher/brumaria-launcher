@@ -1,0 +1,108 @@
+<div id="landingContainer" style="display: none;">
+    <!-- Accueil du Brumaria Launcher (refait d'après art/apercus/16/). La scène animée est dans app.ejs (#brScene). -->
+    <div id="brAccueil">
+
+        <!-- En haut à droite : son, compte, réglages -->
+        <div id="brHautDroite">
+            <div id="image_seal_container" title="Mise à jour disponible">
+                <span id="brMajTexte">MAJ</span>
+                <div id="updateAvailableTooltip"><%- lang('landing.updateAvailableTooltip') %></div>
+            </div>
+            <button id="brSon" class="brRond" title="Couper la musique" aria-label="Couper la musique">
+                <svg class="brSonOn" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="brOnde" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+                <svg class="brSonOff" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="brOnde" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+            </button>
+            <div id="user_content">
+                <div id="avatarContainer">
+                    <button id="avatarOverlay" title="<%- lang('landing.usernameEditButton') %>"></button>
+                </div>
+                <div id="brCompte">
+                    <span id="user_text"><%- lang('landing.usernamePlaceholder') %></span>
+                    <span id="brCompteType"><span class="brPastille brOk"></span>Compte Microsoft</span>
+                </div>
+                <svg id="brCompteFleche" viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg>
+            </div>
+            <div id="settingsMediaContainer">
+                <button id="settingsMediaButton" class="brRond" title="<%- lang('landing.settingsTooltip') %>" aria-label="<%- lang('landing.settingsTooltip') %>">
+                    <svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4z" transform="translate(-1 0)"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Logo du jeu choisi -->
+        <div id="brLogo">
+            <div class="brLogoJeu" data-pour="quarantaine">
+                <img src="assets/images/brumaria/q/logo.png" alt="Quarantaine — Extraction" draggable="false">
+                <p class="brDevise">Entre. Fouille. Sors vivant.</p>
+            </div>
+            <div class="brLogoJeu" data-pour="brumaria">
+                <img src="assets/images/brumaria/b/logo.png" alt="Brumaria — MMORPG médiéval-fantastique" draggable="false">
+                <p class="brDevise">Là où la brume garde ses secrets.</p>
+            </div>
+        </div>
+
+        <!-- Actualités du jeu choisi -->
+        <div id="brActus" class="brPanneau">
+            <div id="brActusTete">
+                <span class="brEtiquette">ACTUALITÉS</span>
+                <a id="brActusTout" href="#">Tout voir <span>&rarr;</span></a>
+            </div>
+            <div id="brActusListe"><!-- rempli par brumaria-accueil.js --></div>
+        </div>
+
+        <!-- Sélecteur des jeux, empilés en bas à gauche -->
+        <div id="brSelecteur">
+            <div id="brSelTete"><span class="brEtiquette">CHOISIR UN JEU</span><span id="brNbJeux"></span></div>
+            <div id="brCartes"><!-- rempli par brumaria-accueil.js --></div>
+        </div>
+
+        <!-- En bas à droite : état du serveur et JOUER -->
+        <div id="brJouerZone">
+            <div id="brEtat">
+                <span id="server_status_wrapper"><span id="brEtatPastille" class="brPastille"></span><span id="landingPlayerLabel"><%- lang('landing.serverStatus') %></span>&nbsp;<span id="player_count"><%- lang('landing.serverStatusPlaceholder') %></span></span>
+                <span id="brVersion"></span>
+            </div>
+            <div id="launch_content">
+                <button id="launch_button"><svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg><span><%- lang('landing.launchButton') %></span></button>
+            </div>
+            <div id="launch_details">
+                <div id="launch_details_left"><span id="launch_progress_label">0%</span></div>
+                <div id="launch_details_right">
+                    <progress id="launch_progress" value="22" max="100"></progress>
+                    <span id="launch_details_text"><%- lang('landing.launchDetails') %></span>
+                </div>
+            </div>
+            <div id="brDernier"></div>
+        </div>
+
+        <div id="brMentions">Launcher NON OFFICIEL · ni approuvé par Mojang ni associé à Mojang</div>
+    </div>
+
+    <!-- Éléments de Helios encore utilisés par landing.js (cachés) -->
+    <div id="brHeliosCache" style="display: none;">
+        <button id="server_selection_button"><%- lang('landing.launchButtonPlaceholder') %></button>
+        <span id="mojang_status_icon">&#8226;</span>
+        <div id="mojangStatusEssentialContainer"></div>
+        <div id="mojangStatusNonEssentialContainer"></div>
+        <button id="newsButton"><div id="newsButtonAlert" style="display: none;"></div><span id="newsButtonText"><%- lang('landing.newsButton') %></span></button>
+        <div id="newsContainer">
+            <div id="newsContent" article="-1" style="display: none;">
+                <a id="newsArticleTitle" href="#"></a>
+                <span id="newsArticleDate"></span>
+                <span id="newsArticleAuthor"></span>
+                <a href="#" id="newsArticleComments"></a>
+                <button id="newsNavigateLeft"></button>
+                <span id="newsNavigationStatus"></span>
+                <button id="newsNavigateRight"></button>
+                <div id="newsArticleContentScrollable"></div>
+            </div>
+            <div id="newsErrorContainer">
+                <div id="newsErrorLoading"><span id="nELoadSpan" class="newsErrorContent"></span></div>
+                <div id="newsErrorFailed" style="display: none;"><span id="nEFailedSpan"></span><button id="newsErrorRetry"></button></div>
+                <div id="newsErrorNone" style="display: none;"><span id="nENoneSpan"></span></div>
+            </div>
+        </div>
+    </div>
+    <script src="./assets/js/scripts/landing.js"></script>
+    <script src="./assets/js/scripts/brumaria-accueil.js"></script>
+</div>

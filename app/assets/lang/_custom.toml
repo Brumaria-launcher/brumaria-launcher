@@ -1,0 +1,20 @@
+# Textes propres au Brumaria Launcher (chargés en dernier).
+
+[ejs.app]
+title = "Brumaria Launcher"
+
+[ejs.landing]
+mediaGitHubURL = "#"
+mediaXURL = "#"
+mediaInstagramURL = "#"
+mediaYouTubeURL = "#"
+mediaDiscordURL = "#"
+
+[ejs.settings]
+sourceGithubLink = "#"
+supportLink = "#"
+
+[ejs.welcome]
+welcomeHeader = "BIENVENUE"
+welcomeDescription = "Un seul launcher, deux jeux : Quarantaine (extraction, PvPvE de nuit) et Brumaria (MMORPG médiéval-fantastique). Il télécharge le jeu chez Mojang, installe les mods, garde tout à jour et te connecte au bon serveur. Il faut un compte Microsoft qui possède le jeu (édition Java). Launcher NON OFFICIEL, ni approuvé par Mojang ni associé à Mojang."
+welcomeDescCTA = "Connecte-toi pour commencer."

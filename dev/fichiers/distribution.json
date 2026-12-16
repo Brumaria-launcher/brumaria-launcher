@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "_genere": "2026-12-09T15:00:49.001Z",
+  "servers": [
+    {
+      "id": "quarantaine",
+      "name": "Quarantaine",
+      "description": "Extraction · PvPvE de nuit",
+      "icon": "https://brumaria.fr/launcher/quarantaine.jpg",
+      "version": "0.1.0",
+      "address": "play.brumaria.fr:25567",
+      "minecraftVersion": "26.3",
+      "mainServer": true,
+      "autoconnect": true,
+      "javaOptions": {
+        "supported": ">=25",
+        "suggestedMajor": 25,
+        "distribution": "TEMURIN"
+      },
+      "modules": [],
+      "_non_resolus": [
+        "Fabric 0.20.1 : réseau injoignable pour meta.fabricmc.net (ENOTFOUND)",
+        "Fabric API : réseau injoignable pour api.modrinth.com (ENOTFOUND)",
+        "Sodium : réseau injoignable pour api.modrinth.com (ENOTFOUND)",
+        "Lithium : réseau injoignable pour api.modrinth.com (ENOTFOUND)",
+        "Iris (shaders) : réseau injoignable pour api.modrinth.com (ENOTFOUND)",
+        "LambDynamicLights : réseau injoignable pour api.modrinth.com (ENOTFOUND)",
+        "Quarantaine (notre mod) : dossier /home/user/Extraction-shooter/mods/quarantaine/build/libs absent (mod pas encore construit)"
+      ]
+    }
+  ]
+}
