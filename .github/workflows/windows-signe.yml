@@ -1,0 +1,70 @@
+# Fabrique l'installeur Windows sur GitHub, puis le fait signer par SignPath (gratuit pour l'open source).
+# Lancement : onglet Actions > « Windows signé » > Run workflow, ou un tag v* (ex. v0.1.1).
+# Tant que SignPath n'a pas accepté le projet (variable SIGNPATH_ORGANIZATION_ID vide), l'installeur sort NON signé.
+# Rien n'est publié automatiquement : on récupère les fichiers dans l'artefact « release-windows »
+# et on les met soi-même dans la release GitHub (même nom de fichiers qu'aujourd'hui).
+name: Windows signé
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fabriquer l'installeur (sans publier)
+        run: npx electron-builder build -w --publish never
+
+      - name: Garder l'installeur non signé
+        id: nonsigne
+        uses: actions/upload-artifact@v4
+        with:
+          name: installeur-non-signe
+          path: dist/Brumaria-Launcher-setup-*.exe
+          if-no-files-found: error
+
+      - name: Signature par SignPath
+        id: signature
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'brumaria-launcher' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          github-artifact-id: ${{ steps.nonsigne.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: dist-signe
+
+      - name: Remettre l'installeur signé et recalculer latest.yml
+        if: ${{ steps.signature.outcome == 'success' }}
+        shell: bash
+        run: |
+          cp -f dist-signe/*.exe dist/
+          rm -f dist/*.exe.blockmap   # l'ancien ne correspond plus : la mise à jour se fera en entier
+          node .github/maj-latest-yml.js dist
+
+      - name: Fichiers de la release
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: |
+            dist/Brumaria-Launcher-setup-*.exe
+            dist/*.blockmap
+            dist/latest.yml
+          if-no-files-found: error
